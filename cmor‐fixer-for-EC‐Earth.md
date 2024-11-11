@@ -1,3 +1,61 @@
 The cmor-fixer can be used from a containerized environment. This [cmor-fixer container](https://gitlab.liu.se/NSC/esgf/cmor-fixer_env) has been set up by NSC.
 
-Note that another more general [cmor-meta-data-fixer](https://github.com/EC-Earth/cmor-metadata-fixer), the `cmorMDfixer` is developed which is fully targeted on metadata adjustments and is not restricted to EC-Earth (EC-Earth3) cmorised data. This `cmorMDfixer` does not (try to) apply any of the _data_ corrections which `cmor-fixer` does for EC-Earth3 data.
+  ### Installation of Apptainer (= singularity) on Ubuntu (see [here](https://apptainer.org/docs/admin/latest/installation.html#installation-on-linux)
+  ```
+  sudo apt update
+  sudo apt install -y software-properties-common
+  ```
+  ### For the non-setuid installation use these commands:
+  ```  
+  sudo add-apt-repository -y ppa:apptainer/ppa
+  sudo apt update
+  sudo apt install -y apptainer
+  ```
+
+  ### Download the gitlab cmor-fixer_env container environment:
+  ```
+  cd ${HOME}/cmorize/
+  git clone https://gitlab.liu.se/NSC/esgf/cmor-fixer_env.git
+ #git clone git@gitlab.liu.se:NSC/esgf/cmor-fixer_env.git        # requires an NSC gitlab account and setting your SSH key
+  ```
+
+
+  ### Create the cmor-fixer environment inside the container:
+  ```
+  cd cmor-fixer_env/
+  sudo singularity build cmorfixerenv.simg Singularity
+  ```
+  This ends with:
+  ```
+   #                                                                                                                                                                                                                 
+   # To activate this environment, use                                                                                                                                                                               
+   #                                                                                                                                                                                                                 
+   #     $ conda activate cmorfixer                                                                                                                                                                                  
+   #                                                                                                                                                                                                                 
+   # To deactivate an active environment, use                                                                                                                                                                        
+   #                                                                                                                                                                                                                 
+   #     $ conda deactivate                                                                                                                                                                                          
+
+   INFO:    Creating SIF file...                                                                                                                                                                                     
+   INFO:    Build complete: cmorfixerenv.simg
+  ```                                                                                                                                                     
+
+
+ ### To initialize container:
+ ```
+ singularity shell cmorfixerenv.simg
+ ```
+
+
+ ### Using the cmor-fixer from the container (v4.0):
+ ```
+ source /etc/bashrc
+ activatecmorfixer
+ script -c '/opt/cmor_fixer/cmor-fixer/cmor-fixer.py --verbose --forceid --olist $HOME/outputdir --npp 1 --dry testfiles/CMIP6/' scriptout_cmorfix_dryrunscript -c '/opt/cmor_fixer/cmor-fixer/cmor-fixer.py --verbose --forceid --olist $HOME/outputdir --npp 1 --dry testfiles/CMIP6/' scriptout_cmorfix_dryrun
+ ```
+
+ ### Obviously from the container your system needs to be mounted which was at testing not the case for me, so these failed for me:
+ ```
+ script -c '/opt/cmor_fixer/cmor-fixer/cmor-fixer.py --verbose --forceid --olist $HOME/outputdir --npp 1 --dry /mnt/CMIP6' scriptout_cmorfix_dryrun
+ script -c '/opt/cmor_fixer/cmor-fixer/cmor-fixer.py --verbose --forceid --olist $HOME/outputdir --npp 1 --dry ${HOME}/cmor-fixer/cmorfixer-test-data/test-set-01/CMIP6/' scriptout_cmorfix_dryrun
+ ```
