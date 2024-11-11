@@ -41,10 +41,11 @@ The cmor-fixer can be used from a containerized environment. This [cmor-fixer co
   ```                                                                                                                                                     
 
 
- ### To initialize container:
+ ### To initialize container (and mount):
  ```
- singularity shell cmorfixerenv.simg
+  singularity shell --bind ${HOME}/cmorize:/mnt cmorfixerenv.simg
  ```
+ So here `${HOME}/cmorize` is mounted at mountpoint `/mnt/`
 
 
  ### Using the cmor-fixer from the container (v4.0):
@@ -54,8 +55,7 @@ The cmor-fixer can be used from a containerized environment. This [cmor-fixer co
  script -c '/opt/cmor_fixer/cmor-fixer/cmor-fixer.py --verbose --forceid --olist $HOME/outputdir --npp 1 --dry testfiles/CMIP6/' scriptout_cmorfix_dryrunscript -c '/opt/cmor_fixer/cmor-fixer/cmor-fixer.py --verbose --forceid --olist $HOME/outputdir --npp 1 --dry testfiles/CMIP6/' scriptout_cmorfix_dryrun
  ```
 
- ### Obviously from the container your system needs to be mounted which was at testing not the case for me, so these failed for me:
+ ### Using the cmor-fixer from the container with a mounted path:
  ```
- script -c '/opt/cmor_fixer/cmor-fixer/cmor-fixer.py --verbose --forceid --olist $HOME/outputdir --npp 1 --dry /mnt/CMIP6' scriptout_cmorfix_dryrun
- script -c '/opt/cmor_fixer/cmor-fixer/cmor-fixer.py --verbose --forceid --olist $HOME/outputdir --npp 1 --dry ${HOME}/cmor-fixer/cmorfixer-test-data/test-set-01/CMIP6/' scriptout_cmorfix_dryrun
+ script -c '/opt/cmor_fixer/cmor-fixer/cmor-fixer.py --verbose --forceid --olist $HOME/outputdir --npp 1 --dry /mnt/cmor-fixer/cmorfixer-test-data/test-set-01/CMIP6/' scriptout_cmorfix_dryrun
  ```
