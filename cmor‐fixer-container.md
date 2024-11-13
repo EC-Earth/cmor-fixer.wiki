@@ -45,7 +45,8 @@ The cmor-fixer can be used from a containerized environment. This [cmor-fixer co
 
  ### To initialize container (and mount):
  ```
-  singularity shell --bind ${HOME}/cmorize:/mnt cmorfixerenv.simg
+  singularity shell --bind ${HOME}/cmorize:/mnt ${HOME}/cmorize/cmor-fixer_env/cmorfixerenv.simg
+ 
  ```
  Here `${HOME}/cmorize` is mounted at mountpoint `/mnt/`
 
@@ -64,4 +65,11 @@ The cmor-fixer can be used from a containerized environment. This [cmor-fixer co
  ### Using the cmor-fixer from the container with a mounted path:
  ```
  script -c '/opt/cmor_fixer/cmor-fixer/cmor-fixer.py --verbose --forceid --olist $HOME/outputdir --npp 1 --dry /mnt/cmor-fixer/cmorfixer-test-data/test-set-01/CMIP6/' scriptout_cmorfix_dryrun
+ ```
+
+ ### The real use case, using the wrapper:
+
+ After the installation, from a fresh terminal from any location, without first being inside the container:
+ ```
+ singularity exec --bind ${HOME}/cmorize/cmor-fixer_env/testfiles/:/mnt ${HOME}/cmorize/cmor-fixer_env/cmorfixerenv.simg bash /opt/scripts/cmorfixerwrapper.sh --verbose --olist $HOME/log-dir --npp 2 --meta /mnt/recipe.json --dry ${HOME}/cmorize/cmor-fixer_env/testfiles/CMIP6/
  ```
