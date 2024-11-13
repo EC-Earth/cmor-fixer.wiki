@@ -47,8 +47,12 @@ The cmor-fixer can be used from a containerized environment. This [cmor-fixer co
  ```
   singularity shell --bind ${HOME}/cmorize:/mnt cmorfixerenv.simg
  ```
- So here `${HOME}/cmorize` is mounted at mountpoint `/mnt/`
+ Here `${HOME}/cmorize` is mounted at mountpoint `/mnt/`
 
+ In case, for leaving the apptainer container environment use:
+ ```
+ exit
+ ```
 
  ### Using the cmor-fixer from the container (v4.0):
  ```
