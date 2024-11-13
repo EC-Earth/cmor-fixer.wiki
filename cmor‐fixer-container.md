@@ -1,15 +1,17 @@
 The cmor-fixer can be used from a containerized environment. This [cmor-fixer container](https://gitlab.liu.se/NSC/esgf/cmor-fixer_env) has been set up by NSC.
 
-  ### Installation of Apptainer (= singularity) on Ubuntu (see [here](https://apptainer.org/docs/admin/latest/installation.html#installation-on-linux))
+  ### Installation of Apptainer (= singularity) on Ubuntu (see [here](https://apptainer.org/docs/admin/latest/installation.html#installation-on-linux)) for a non-setuid installation:
   ```
   sudo apt update
   sudo apt install -y software-properties-common
-  ```
-  ### For the non-setuid installation use these commands:
-  ```  
   sudo add-apt-repository -y ppa:apptainer/ppa
   sudo apt update
   sudo apt install -y apptainer
+  ```
+
+  Test the availability of `singularity` for your system:
+  ```
+  singularity --version    # Giving: apptainer version 1.3.4
   ```
 
   ### Download the gitlab cmor-fixer_env container environment:
