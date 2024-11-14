@@ -1,4 +1,6 @@
-The cmor-fixer can be used from a containerized environment. This [cmor-fixer container](https://gitlab.liu.se/NSC/esgf/cmor-fixer_env) has been set up by NSC.
+The `cmor-fixer` can be used from a containerized environment. This [cmor-fixer container](https://gitlab.liu.se/NSC/esgf/cmor-fixer_env) has been set up by NSC.
+
+For a real case use scenario, see the final guidance at the botttom.
 
   ### Installation of Apptainer (= singularity) on Ubuntu (see [here](https://apptainer.org/docs/admin/latest/installation.html#installation-on-linux)) for a non-setuid installation:
   ```
@@ -69,7 +71,7 @@ The cmor-fixer can be used from a containerized environment. This [cmor-fixer co
 
  ### The real use case, using the wrapper:
 
- After the installation, from a fresh terminal from any location, without first being inside the container:
+ After the installation, from a fresh terminal from any location, without the need of first being inside the container (actually take care that you have left the container environment before calling `singularity` itself because it won't be recognized inside the container itself):
  ```
  singularity exec --bind ${HOME}/cmorize/cmor-fixer_env/testfiles/:/mnt ${HOME}/cmorize/cmor-fixer_env/cmorfixerenv.simg bash /opt/scripts/cmorfixerwrapper.sh --verbose --olist $HOME/log-dir --npp 2 --meta /mnt/recipe.json --dry ${HOME}/cmorize/cmor-fixer_env/testfiles/CMIP6/
  ```
